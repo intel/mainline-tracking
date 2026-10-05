@@ -1207,7 +1207,13 @@ static int __maybe_unused ar0234_resume(struct device *dev)
 	mutex_lock(&ar0234_mutex);
 
 	if (ar0234->reset_gpio) {
-		gpiod_direction_output(ar0234->reset_gpio, 0);
+		ret = gpiod_direction_output(ar0234->reset_gpio, 0);
+		if (ret) {
+			dev_err(&client->dev,
+				"failed to set reset GPIO direction: %d\n", ret);
+			mutex_unlock(&ar0234_mutex);
+			return ret;
+		}
 
 		for (count = 0; count < AR0234_PM_MAX_RETRY; count++) {
 			gpiod_set_value_cansleep(ar0234->reset_gpio, 0);
