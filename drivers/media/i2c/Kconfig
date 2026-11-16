@@ -1794,22 +1794,54 @@ config VIDEO_MAX96714
 	  To compile this driver as a module, choose M here: the
 	  module will be called max96714.
 
-config VIDEO_MAX96717
-	tristate "Maxim MAX96717 GMSL2 Serializer support"
-	depends on I2C && VIDEO_DEV && COMMON_CLK
-	select I2C_MUX
-	select MEDIA_CONTROLLER
+source "drivers/media/i2c/maxim-serdes/Kconfig"
+
+config VIDEO_MAX9X
+	tristate "Maxim legacy camera SerDes support"
+	depends on I2C && ACPI
 	select GPIOLIB
+	select I2C_MUX
+	select REGMAP_I2C
+	select MEDIA_CONTROLLER
+	select V4L2_FWNODE
+	select VIDEO_V4L2_SUBDEV_API
+	help
+	  Support the legacy MAX9295/MAX9296/MAX96717/MAX96724 camera links.
+
+config VIDEO_AR0234
+	tristate "ON Semiconductor AR0234 sensor"
+	depends on I2C
 	select V4L2_CCI_I2C
 	select V4L2_FWNODE
 	select VIDEO_V4L2_SUBDEV_API
 	help
-	  Device driver for the Maxim MAX96717 GMSL2 Serializer.
-	  MAX96717 serializers convert video on a MIPI CSI-2
-	  input to a GMSL2 output.
+	  Support AR0234 cameras connected directly or through SerDes.
 
-	  To compile this driver as a module, choose M here: the
-	  module will be called max96717.
+config VIDEO_D4XX
+	tristate "Intel RealSense D4XX camera"
+	depends on I2C && GPIOLIB
+	select REGMAP_I2C
+	select V4L2_FWNODE
+	select VIDEO_V4L2_SUBDEV_API
+	help
+	  Support RealSense D4XX cameras connected through MIPI CSI-2.
+
+config VIDEO_ISX031
+	tristate "Sony ISX031 sensor"
+	depends on I2C
+	select V4L2_FWNODE
+	select VIDEO_V4L2_SUBDEV_API
+	help
+	  Support Sony ISX031 cameras connected through MIPI CSI-2.
+
+config VIDEO_LT6911GXD
+	tristate "Lontium LT6911GXD HDMI to CSI-2 bridge"
+	depends on I2C && (ACPI || COMPILE_TEST)
+	select V4L2_CCI_I2C
+	select V4L2_FWNODE
+	select VIDEO_V4L2_SUBDEV_API
+	help
+	  Support the Lontium LT6911GXD HDMI to MIPI CSI-2 bridge.
 
 endmenu
 

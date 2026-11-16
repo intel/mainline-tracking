@@ -81,6 +81,9 @@ struct ipu7_device {
 
 	void __iomem *base;
 	void __iomem *pb_base;
+#ifdef CONFIG_DEBUG_FS
+	struct dentry *ipu7_dir;
+#endif
 	u8 hw_ver;
 	bool ipc_reinit;
 	bool secure_mode;
@@ -140,6 +143,8 @@ struct ipu7_device {
 
 /* Currently chosen arbitration mechanism for VC1 */
 #define IPU_BTRS_ARB_STALL_MODE_VC1	IPU_BTRS_ARB_MODE_TYPE_REARB
+
+struct ipu7_isys_subdev_pdata;
 
 /* One L2 entry maps 1024 L1 entries and one L1 entry per page */
 #define IPU_MMUV2_L2_RANGE		(1024 * PAGE_SIZE)
@@ -201,6 +206,7 @@ struct ipu7_isys_internal_csi2_pdata {
 	u32 nports;
 	u32 const *offsets;
 	u32 gpreg;
+	u32 gpreg_stride;
 };
 
 struct ipu7_hw_variants {
@@ -223,6 +229,7 @@ struct ipu_isys_internal_pdata {
 struct ipu7_isys_pdata {
 	void __iomem *base;
 	const struct ipu_isys_internal_pdata *ipdata;
+	struct ipu7_isys_subdev_pdata *spdata;
 };
 
 struct ipu_psys_internal_pdata {
