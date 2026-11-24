@@ -2,12 +2,6 @@
 
 comment "Intel media platform drivers"
 
-config INTEL_IPU7_FPGA_PDATA
-	bool "Intel IPU7 FPGA platform data"
-	depends on VIDEO_INTEL_IPU7=y && INTEL_IPU_ACPI=n
-	help
-	  Provide pre-ACPI platform data for IPU7 FPGA development systems.
-
 config INTEL_IPU_ACPI
 	tristate "Intel IPU ACPI camera platform data"
 	depends on I2C && ACPI && VIDEO_DEV && GPIOLIB
